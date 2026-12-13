@@ -43,12 +43,13 @@ def search(base_url, index, query, question, *, field='content', candidates=20, 
         payload = fetch(url, body)
     if not isinstance(payload, dict):
         raise ValueError('Invalid search response')
-    hits = copy.deepcopy(payload.get('hits'))
+    hits = payload.get('hits')
     if not isinstance(hits, list) or len(hits) > candidates:
         raise ValueError('Invalid or excessive search response')
     # Validate every row before any semantic call; later conflicts must not spend budget.
     if any(not isinstance(hit, dict) or 'jev' in hit for hit in hits):
         raise ValueError('invalid_search_hits / résultats_invalides / resultados_invalidos')
+    hits = copy.deepcopy(hits)
     judge = client or JevClient(question, threshold=threshold, max_calls=candidates)
     accepted, review = [], []
     excluded = 0

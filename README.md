@@ -120,3 +120,12 @@ FR : Séparer échecs fournisseur et revue humaine dans le registre exhaustif de
 EN: Separate provider failures and human-review routes in exhaustive retrieved-candidate ledgers.
 
 ES: Separar fallos proveedor y rutas de revisión en registros completos de candidatos recuperados.
+
+
+## Mise à jour / Update / Actualización
+
+Le nombre et la forme des résultats sont contrôlés avant la copie des candidats.
+
+Validate search hit count and shape before copying candidate payloads.
+
+Validar el recuento y la estructura de resultados antes de copiar los candidatos.
